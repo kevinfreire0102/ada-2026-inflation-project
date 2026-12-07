@@ -32,13 +32,24 @@ PREDICTORS = ["infl", "brent_ret", "bdi_ret", "gpr_chg"]
 
 
 # ---------------------------------------------------------------------------
+# Raw data
+# ---------------------------------------------------------------------------
+def load_brent_monthly(agg="last"):
+    """Daily Brent spot (FRED DCOILBRENTEU) -> monthly series.
+    agg="last": end-of-month close; agg="mean": monthly average."""
+    b = pd.read_csv(RAW / "brent.csv", parse_dates=["observation_date"], na_values=".")
+    b = b.set_index("observation_date")["DCOILBRENTEU"].dropna()
+    return b.resample("MS").agg(agg).rename("brent")
+
+
+# ---------------------------------------------------------------------------
 # Features and targets
 # ---------------------------------------------------------------------------
-def build_features(data, n_lags=3, windows=(6, 12)):
+def build_features(data, n_lags=3, windows=(6, 12), predictors=PREDICTORS):
     """For each predictor: values at t, t-1, ..., t-(n_lags-1) and trailing
     means over the last 6 and 12 months. Everything uses information up to t."""
     feats = {}
-    for v in PREDICTORS:
+    for v in predictors:
         for k in range(n_lags):
             feats[f"{v}_lag{k}"] = data[v].shift(k)
         for w in windows:
@@ -78,17 +89,20 @@ def tune(pipe, grid, X, y, h, n_splits=5):
     return gs.best_estimator_, gs.best_params_
 
 
-def walk_forward(pipe, X, y, h, test_start, return_std=False):
+def walk_forward(pipe, X, y, h, test_start, return_std=False, window=None):
     """Expanding window, refitted once a year. For a forecast made in year Y,
     the model is trained on every month t whose target (t+1 ... t+h) was fully
     observed by December of year Y-1.
-    return_std=True (Gaussian process only): also return the predictive std."""
+    return_std=True (Gaussian process only): also return the predictive std.
+    window=None: expanding window; window=k: only the last k months (rolling)."""
     test_idx = y.index[y.index >= test_start]
     preds = pd.Series(np.nan, index=test_idx, dtype=float)
     stds = pd.Series(np.nan, index=test_idx, dtype=float)
     for year in sorted(set(test_idx.year)):
         origin = pd.Timestamp(f"{year - 1}-12-01")
         train = y.index <= origin - pd.DateOffset(months=h)
+        if window is not None:
+            train &= y.index > origin - pd.DateOffset(months=h + window)
         test = test_idx[test_idx.year == year]
         model = clone(pipe).fit(X.loc[train], y.loc[train])
         if return_std:
@@ -102,7 +116,6 @@ def walk_forward(pipe, X, y, h, test_start, return_std=False):
 def metrics(y_true, y_pred):
     err = y_true - y_pred
     return {"MAE": err.abs().mean(), "RMSE": np.sqrt((err ** 2).mean())}
-
 
 
 def diebold_mariano(e1, e2, h):
@@ -124,3 +137,53 @@ def diebold_mariano(e1, e2, h):
     stat = dm * hln
     p = 2 * stats.t.sf(abs(stat), df=n - 1)
     return stat, p
+
+
+# ---------------------------------------------------------------------------
+# Model specifications (used in 03_model, 05_uncertainty and 08_robustness)
+# ---------------------------------------------------------------------------
+def get_models():
+    """Pipelines and hyperparameter grids. Grids for k-NN and MLP were extended
+    after the first run because the selected values were at the upper bound;
+    Ridge was added because OLS with 20 features overfits."""
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.linear_model import LinearRegression, Ridge
+    from sklearn.neighbors import KNeighborsRegressor
+    from sklearn.neural_network import MLPRegressor
+    from sklearn.gaussian_process import GaussianProcessRegressor
+    from sklearn.gaussian_process.kernels import ConstantKernel, RBF, WhiteKernel
+
+    return {
+        "Linear regression": (
+            Pipeline([("scaler", StandardScaler()), ("model", LinearRegression())]),
+            {},
+        ),
+        "Ridge": (
+            Pipeline([("scaler", StandardScaler()), ("model", Ridge())]),
+            {"model__alpha": [0.1, 1, 10, 30, 100, 300, 1000, 3000]},
+        ),
+        "k-NN": (
+            Pipeline([("scaler", StandardScaler()), ("model", KNeighborsRegressor())]),
+            {"model__n_neighbors": [5, 10, 15, 20, 25, 30, 40, 50],
+             "model__weights": ["uniform", "distance"]},
+        ),
+        "MLP": (
+            Pipeline([("scaler", StandardScaler()),
+                      ("model", MLPRegressor(solver="lbfgs", max_iter=2000,
+                                             random_state=RANDOM_STATE))]),
+            {"model__hidden_layer_sizes": [(8,), (16,), (32,), (16, 8)],
+             "model__alpha": [1e-3, 1e-2, 1e-1, 1.0, 3.0, 10.0]},
+        ),
+        # Kernel hyperparameters estimated by maximising the marginal likelihood
+        "Gaussian process": (
+            Pipeline([("scaler", StandardScaler()),
+                      ("model", GaussianProcessRegressor(
+                          kernel=ConstantKernel(1.0, (1e-3, 1e2))
+                                 * RBF(length_scale=5.0, length_scale_bounds=(1e-1, 1e3))
+                                 + WhiteKernel(noise_level=1.0, noise_level_bounds=(1e-5, 1e1)),
+                          normalize_y=True, n_restarts_optimizer=3,
+                          random_state=RANDOM_STATE))]),
+            {},
+        ),
+    }
