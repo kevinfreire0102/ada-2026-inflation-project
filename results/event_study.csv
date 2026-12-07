@@ -1,0 +1,10 @@
+variable,months_after,after_shock,all_months,difference,n_events
+"CPI (inflation, %)",3,0.79,0.64,0.15,13
+"CPI (inflation, %)",6,1.55,1.29,0.27,13
+"CPI (inflation, %)",12,2.85,2.53,0.32,12
+Brent (%),3,-13.58,0.86,-14.45,13
+Brent (%),6,-3.89,1.4,-5.29,13
+Brent (%),12,-8.91,2.2,-11.12,12
+BDI (%),3,-0.89,-0.44,-0.45,13
+BDI (%),6,-2.04,-0.29,-1.75,13
+BDI (%),12,-9.69,-0.7,-8.98,12

@@ -1,0 +1,25 @@
+event,horizon,model,full_vs_naive,infl_only_vs_naive,n_months
+Russia-Ukraine war,1,Ridge,0.892,0.867,6
+Russia-Ukraine war,1,k-NN,0.869,0.767,6
+Russia-Ukraine war,1,MLP,0.886,0.853,6
+Russia-Ukraine war,1,Gaussian process,0.869,0.734,6
+Russia-Ukraine war,3,Ridge,1.456,1.249,6
+Russia-Ukraine war,3,k-NN,1.197,1.138,6
+Russia-Ukraine war,3,MLP,1.626,1.269,6
+Russia-Ukraine war,3,Gaussian process,1.488,1.2,6
+Israel-Gaza / Red Sea,1,Ridge,0.92,0.905,6
+Israel-Gaza / Red Sea,1,k-NN,1.507,1.152,6
+Israel-Gaza / Red Sea,1,MLP,0.89,0.911,6
+Israel-Gaza / Red Sea,1,Gaussian process,1.624,0.92,6
+Israel-Gaza / Red Sea,3,Ridge,0.624,0.665,6
+Israel-Gaza / Red Sea,3,k-NN,0.742,1.062,6
+Israel-Gaza / Red Sea,3,MLP,0.687,0.666,6
+Israel-Gaza / Red Sea,3,Gaussian process,0.974,0.859,6
+Iran war,1,Ridge,0.719,0.812,6
+Iran war,1,k-NN,0.762,0.917,6
+Iran war,1,MLP,0.702,0.823,6
+Iran war,1,Gaussian process,0.795,0.932,6
+Iran war,3,Ridge,0.638,0.579,6
+Iran war,3,k-NN,0.577,0.694,6
+Iran war,3,MLP,0.677,0.567,6
+Iran war,3,Gaussian process,0.722,0.87,6
