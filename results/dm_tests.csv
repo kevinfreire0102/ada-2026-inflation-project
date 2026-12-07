@@ -1,0 +1,85 @@
+comparison,horizon,model,DM stat,p-value
+vs naive,1,Linear regression,0.671,0.504
+vs naive,1,Ridge,-0.396,0.693
+vs naive,1,k-NN,-0.491,0.625
+vs naive,1,MLP,-0.358,0.721
+vs naive,1,Historical mean,0.705,0.482
+full vs no_bdi,1,Linear regression,-1.087,0.28
+full vs no_gpr,1,Linear regression,2.129,0.036
+full vs no_brent,1,Linear regression,0.911,0.365
+full vs infl_only,1,Linear regression,1.604,0.112
+full vs no_bdi,1,Ridge,-0.172,0.863
+full vs no_gpr,1,Ridge,1.278,0.204
+full vs no_brent,1,Ridge,-1.779,0.079
+full vs infl_only,1,Ridge,-0.074,0.942
+full vs no_bdi,1,k-NN,0.886,0.378
+full vs no_gpr,1,k-NN,2.582,0.011
+full vs no_brent,1,k-NN,-2.448,0.016
+full vs infl_only,1,k-NN,-0.447,0.656
+full vs no_bdi,1,MLP,-0.281,0.779
+full vs no_gpr,1,MLP,0.74,0.461
+full vs no_brent,1,MLP,-2.465,0.016
+full vs infl_only,1,MLP,-0.76,0.449
+vs naive,3,Linear regression,1.164,0.248
+vs naive,3,Ridge,0.244,0.808
+vs naive,3,k-NN,-0.087,0.931
+vs naive,3,MLP,0.602,0.549
+vs naive,3,Historical mean,0.094,0.925
+full vs no_bdi,3,Linear regression,-0.486,0.628
+full vs no_gpr,3,Linear regression,1.17,0.245
+full vs no_brent,3,Linear regression,2.428,0.017
+full vs infl_only,3,Linear regression,1.734,0.086
+full vs no_bdi,3,Ridge,0.05,0.961
+full vs no_gpr,3,Ridge,1.16,0.249
+full vs no_brent,3,Ridge,0.66,0.511
+full vs infl_only,3,Ridge,0.673,0.503
+full vs no_bdi,3,k-NN,-2.079,0.04
+full vs no_gpr,3,k-NN,0.934,0.353
+full vs no_brent,3,k-NN,-1.05,0.297
+full vs infl_only,3,k-NN,-1.271,0.207
+full vs no_bdi,3,MLP,0.874,0.384
+full vs no_gpr,3,MLP,1.337,0.185
+full vs no_brent,3,MLP,1.15,0.253
+full vs infl_only,3,MLP,1.519,0.132
+vs naive,6,Linear regression,1.198,0.234
+vs naive,6,Ridge,0.771,0.443
+vs naive,6,k-NN,0.758,0.45
+vs naive,6,MLP,0.856,0.394
+vs naive,6,Historical mean,0.724,0.471
+full vs no_bdi,6,Linear regression,-0.687,0.494
+full vs no_gpr,6,Linear regression,0.937,0.351
+full vs no_brent,6,Linear regression,1.643,0.104
+full vs infl_only,6,Linear regression,1.419,0.16
+full vs no_bdi,6,Ridge,-0.31,0.757
+full vs no_gpr,6,Ridge,-1.106,0.272
+full vs no_brent,6,Ridge,0.946,0.347
+full vs infl_only,6,Ridge,0.822,0.413
+full vs no_bdi,6,k-NN,-1.5,0.137
+full vs no_gpr,6,k-NN,0.279,0.781
+full vs no_brent,6,k-NN,-0.894,0.374
+full vs infl_only,6,k-NN,-1.36,0.177
+full vs no_bdi,6,MLP,0.815,0.417
+full vs no_gpr,6,MLP,1.532,0.129
+full vs no_brent,6,MLP,1.21,0.23
+full vs infl_only,6,MLP,1.209,0.23
+vs naive,12,Linear regression,0.675,0.501
+vs naive,12,Ridge,0.266,0.791
+vs naive,12,k-NN,0.302,0.764
+vs naive,12,MLP,0.268,0.79
+vs naive,12,Historical mean,0.217,0.829
+full vs no_bdi,12,Linear regression,-0.346,0.73
+full vs no_gpr,12,Linear regression,0.969,0.335
+full vs no_brent,12,Linear regression,-0.745,0.458
+full vs infl_only,12,Linear regression,1.236,0.22
+full vs no_bdi,12,Ridge,-0.648,0.519
+full vs no_gpr,12,Ridge,0.88,0.381
+full vs no_brent,12,Ridge,-0.316,0.753
+full vs infl_only,12,Ridge,-0.07,0.944
+full vs no_bdi,12,k-NN,-1.023,0.309
+full vs no_gpr,12,k-NN,0.054,0.957
+full vs no_brent,12,k-NN,1.869,0.065
+full vs infl_only,12,k-NN,-0.721,0.473
+full vs no_bdi,12,MLP,1.432,0.156
+full vs no_gpr,12,MLP,1.41,0.162
+full vs no_brent,12,MLP,1.45,0.151
+full vs infl_only,12,MLP,1.496,0.139

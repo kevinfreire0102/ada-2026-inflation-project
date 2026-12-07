@@ -96,3 +96,25 @@ def walk_forward(pipe, X, y, h, test_start):
 def metrics(y_true, y_pred):
     err = y_true - y_pred
     return {"MAE": err.abs().mean(), "RMSE": np.sqrt((err ** 2).mean())}
+
+
+
+def diebold_mariano(e1, e2, h):
+    """Diebold-Mariano test of equal squared-error loss, with the
+    Harvey-Leybourne-Newbold (1997) small-sample correction.
+    e1, e2: forecast errors of models 1 and 2 on the same dates.
+    Returns (DM statistic, two-sided p-value). DM < 0: model 1 more accurate.
+    Long-run variance: Newey-West style with h-1 lags (forecasts overlap)."""
+    from scipy import stats
+    d = np.asarray(e1) ** 2 - np.asarray(e2) ** 2
+    n = len(d)
+    d_bar = d.mean()
+    gamma = [np.mean((d[k:] - d_bar) * (d[:n - k] - d_bar)) for k in range(h)]
+    var = (gamma[0] + 2 * sum(gamma[1:])) / n
+    if var <= 0:
+        var = gamma[0] / n
+    dm = d_bar / np.sqrt(var)
+    hln = np.sqrt((n + 1 - 2 * h + h * (h - 1) / n) / n)
+    stat = dm * hln
+    p = 2 * stats.t.sf(abs(stat), df=n - 1)
+    return stat, p
