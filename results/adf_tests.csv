@@ -1,0 +1,9 @@
+series,ADF stat,p-value,stationary (5%)
+CPI (log level),1.429,0.9972,no
+Brent (log level),-3.756,0.0034,yes
+BDI (log level),-3.409,0.0107,yes
+infl,-2.813,0.0565,no
+brent_ret,-10.81,0.0,yes
+bdi_ret,-8.099,0.0,yes
+gpr_log,-1.564,0.5017,no
+gpr_chg,-8.517,0.0,yes

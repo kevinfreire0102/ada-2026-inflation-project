@@ -1,0 +1,5 @@
+CPI 2025-10: not published (US federal government shutdown); log-linearly interpolated to 324.654.
+Brent: 1173 empty daily values (market holidays) dropped; daily prices aggregated to monthly (last).
+BDI: malformed quoting repaired; US date format and thousands separators parsed; 263 monthly end-of-month closes, sorted chronologically.
+GPR: headline index (column GPR) kept out of 115 columns; missing before 1985 (index not yet constructed), outside the sample.
+Sample 2005-01 to 2026-10: 262 months; 1 dropped (first-difference); final sample 2005-02 to 2026-10, 261 months.
