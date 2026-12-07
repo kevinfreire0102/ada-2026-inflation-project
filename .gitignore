@@ -218,3 +218,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Project-specific ---
+.DS_Store
+.vscode/
+# BDI: Investing.com data, redistribution not permitted (Requirement 4.15)
+data/raw/bdi.csv
+# Processed files contain BDI-derived series -> not committed
+data/processed/*
+!data/processed/.gitkeep
