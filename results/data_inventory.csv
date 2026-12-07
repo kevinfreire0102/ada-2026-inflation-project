@@ -1,0 +1,5 @@
+series,frequency,first,last,n_obs,n_missing
+CPI,monthly,1947-01-01,2026-10-01,958,1.0
+Brent,daily,1987-05-20,2026-12-01,10315,1173.0
+GPR,monthly,1900-01-01,2026-10-01,1522,1020.0
+BDI,monthly,,,263,
