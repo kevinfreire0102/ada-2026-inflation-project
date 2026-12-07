@@ -78,19 +78,25 @@ def tune(pipe, grid, X, y, h, n_splits=5):
     return gs.best_estimator_, gs.best_params_
 
 
-def walk_forward(pipe, X, y, h, test_start):
+def walk_forward(pipe, X, y, h, test_start, return_std=False):
     """Expanding window, refitted once a year. For a forecast made in year Y,
     the model is trained on every month t whose target (t+1 ... t+h) was fully
-    observed by December of year Y-1."""
-    preds = pd.Series(np.nan, index=y.index, dtype=float)
+    observed by December of year Y-1.
+    return_std=True (Gaussian process only): also return the predictive std."""
     test_idx = y.index[y.index >= test_start]
+    preds = pd.Series(np.nan, index=test_idx, dtype=float)
+    stds = pd.Series(np.nan, index=test_idx, dtype=float)
     for year in sorted(set(test_idx.year)):
         origin = pd.Timestamp(f"{year - 1}-12-01")
         train = y.index <= origin - pd.DateOffset(months=h)
         test = test_idx[test_idx.year == year]
         model = clone(pipe).fit(X.loc[train], y.loc[train])
-        preds.loc[test] = model.predict(X.loc[test])
-    return preds.loc[test_idx]
+        if return_std:
+            mu, sd = model.predict(X.loc[test], return_std=True)
+            preds.loc[test], stds.loc[test] = mu, sd
+        else:
+            preds.loc[test] = model.predict(X.loc[test])
+    return (preds, stds) if return_std else preds
 
 
 def metrics(y_true, y_pred):

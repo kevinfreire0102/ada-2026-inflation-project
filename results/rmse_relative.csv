@@ -1,4 +1,5 @@
 model,1,3,6,12
+Gaussian process,0.983,1.256,1.474,1.07
 Historical mean,1.104,1.02,1.323,1.05
 Linear regression,1.107,1.335,1.722,1.222
 MLP,0.953,1.16,1.424,1.062

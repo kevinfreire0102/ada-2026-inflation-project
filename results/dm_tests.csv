@@ -3,6 +3,7 @@ vs naive,1,Linear regression,0.671,0.504
 vs naive,1,Ridge,-0.396,0.693
 vs naive,1,k-NN,-0.491,0.625
 vs naive,1,MLP,-0.358,0.721
+vs naive,1,Gaussian process,-0.162,0.872
 vs naive,1,Historical mean,0.705,0.482
 full vs no_bdi,1,Linear regression,-1.087,0.28
 full vs no_gpr,1,Linear regression,2.129,0.036
@@ -20,10 +21,15 @@ full vs no_bdi,1,MLP,-0.281,0.779
 full vs no_gpr,1,MLP,0.74,0.461
 full vs no_brent,1,MLP,-2.465,0.016
 full vs infl_only,1,MLP,-0.76,0.449
+full vs no_bdi,1,Gaussian process,-0.723,0.471
+full vs no_gpr,1,Gaussian process,1.901,0.06
+full vs no_brent,1,Gaussian process,-1.043,0.299
+full vs infl_only,1,Gaussian process,0.091,0.927
 vs naive,3,Linear regression,1.164,0.248
 vs naive,3,Ridge,0.244,0.808
 vs naive,3,k-NN,-0.087,0.931
 vs naive,3,MLP,0.602,0.549
+vs naive,3,Gaussian process,0.905,0.368
 vs naive,3,Historical mean,0.094,0.925
 full vs no_bdi,3,Linear regression,-0.486,0.628
 full vs no_gpr,3,Linear regression,1.17,0.245
@@ -41,10 +47,15 @@ full vs no_bdi,3,MLP,0.874,0.384
 full vs no_gpr,3,MLP,1.337,0.185
 full vs no_brent,3,MLP,1.15,0.253
 full vs infl_only,3,MLP,1.519,0.132
+full vs no_bdi,3,Gaussian process,0.91,0.365
+full vs no_gpr,3,Gaussian process,0.412,0.682
+full vs no_brent,3,Gaussian process,1.376,0.172
+full vs infl_only,3,Gaussian process,0.597,0.552
 vs naive,6,Linear regression,1.198,0.234
 vs naive,6,Ridge,0.771,0.443
 vs naive,6,k-NN,0.758,0.45
 vs naive,6,MLP,0.856,0.394
+vs naive,6,Gaussian process,0.909,0.366
 vs naive,6,Historical mean,0.724,0.471
 full vs no_bdi,6,Linear regression,-0.687,0.494
 full vs no_gpr,6,Linear regression,0.937,0.351
@@ -62,10 +73,15 @@ full vs no_bdi,6,MLP,0.815,0.417
 full vs no_gpr,6,MLP,1.532,0.129
 full vs no_brent,6,MLP,1.21,0.23
 full vs infl_only,6,MLP,1.209,0.23
+full vs no_bdi,6,Gaussian process,-0.51,0.611
+full vs no_gpr,6,Gaussian process,1.312,0.193
+full vs no_brent,6,Gaussian process,0.914,0.363
+full vs infl_only,6,Gaussian process,-1.074,0.286
 vs naive,12,Linear regression,0.675,0.501
 vs naive,12,Ridge,0.266,0.791
 vs naive,12,k-NN,0.302,0.764
 vs naive,12,MLP,0.268,0.79
+vs naive,12,Gaussian process,0.324,0.747
 vs naive,12,Historical mean,0.217,0.829
 full vs no_bdi,12,Linear regression,-0.346,0.73
 full vs no_gpr,12,Linear regression,0.969,0.335
@@ -83,3 +99,7 @@ full vs no_bdi,12,MLP,1.432,0.156
 full vs no_gpr,12,MLP,1.41,0.162
 full vs no_brent,12,MLP,1.45,0.151
 full vs infl_only,12,MLP,1.496,0.139
+full vs no_bdi,12,Gaussian process,-1.215,0.228
+full vs no_gpr,12,Gaussian process,-1.835,0.07
+full vs no_brent,12,Gaussian process,-0.277,0.782
+full vs infl_only,12,Gaussian process,-0.111,0.912

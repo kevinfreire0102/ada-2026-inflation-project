@@ -3,79 +3,99 @@ horizon,features,model,params
 1,full,Ridge,{'model__alpha': 100}
 1,full,k-NN,"{'model__n_neighbors': 20, 'model__weights': 'distance'}"
 1,full,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (16,)}"
+1,full,Gaussian process,{}
 1,no_bdi,Linear regression,{}
 1,no_bdi,Ridge,{'model__alpha': 100}
 1,no_bdi,k-NN,"{'model__n_neighbors': 20, 'model__weights': 'distance'}"
 1,no_bdi,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (16,)}"
+1,no_bdi,Gaussian process,{}
 1,no_gpr,Linear regression,{}
 1,no_gpr,Ridge,{'model__alpha': 100}
 1,no_gpr,k-NN,"{'model__n_neighbors': 15, 'model__weights': 'distance'}"
 1,no_gpr,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (8,)}"
+1,no_gpr,Gaussian process,{}
 1,no_brent,Linear regression,{}
 1,no_brent,Ridge,{'model__alpha': 300}
 1,no_brent,k-NN,"{'model__n_neighbors': 25, 'model__weights': 'distance'}"
 1,no_brent,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (8,)}"
+1,no_brent,Gaussian process,{}
 1,infl_only,Linear regression,{}
 1,infl_only,Ridge,{'model__alpha': 30}
 1,infl_only,k-NN,"{'model__n_neighbors': 15, 'model__weights': 'distance'}"
 1,infl_only,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (8,)}"
+1,infl_only,Gaussian process,{}
 3,full,Linear regression,{}
 3,full,Ridge,{'model__alpha': 300}
 3,full,k-NN,"{'model__n_neighbors': 50, 'model__weights': 'uniform'}"
 3,full,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (8,)}"
+3,full,Gaussian process,{}
 3,no_bdi,Linear regression,{}
 3,no_bdi,Ridge,{'model__alpha': 300}
 3,no_bdi,k-NN,"{'model__n_neighbors': 50, 'model__weights': 'distance'}"
 3,no_bdi,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (8,)}"
+3,no_bdi,Gaussian process,{}
 3,no_gpr,Linear regression,{}
 3,no_gpr,Ridge,{'model__alpha': 300}
 3,no_gpr,k-NN,"{'model__n_neighbors': 10, 'model__weights': 'uniform'}"
 3,no_gpr,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (32,)}"
+3,no_gpr,Gaussian process,{}
 3,no_brent,Linear regression,{}
 3,no_brent,Ridge,{'model__alpha': 1000}
 3,no_brent,k-NN,"{'model__n_neighbors': 40, 'model__weights': 'uniform'}"
 3,no_brent,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (32,)}"
+3,no_brent,Gaussian process,{}
 3,infl_only,Linear regression,{}
 3,infl_only,Ridge,{'model__alpha': 3000}
 3,infl_only,k-NN,"{'model__n_neighbors': 30, 'model__weights': 'uniform'}"
 3,infl_only,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (16, 8)}"
+3,infl_only,Gaussian process,{}
 6,full,Linear regression,{}
 6,full,Ridge,{'model__alpha': 1000}
 6,full,k-NN,"{'model__n_neighbors': 50, 'model__weights': 'uniform'}"
 6,full,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (32,)}"
+6,full,Gaussian process,{}
 6,no_bdi,Linear regression,{}
 6,no_bdi,Ridge,{'model__alpha': 1000}
 6,no_bdi,k-NN,"{'model__n_neighbors': 50, 'model__weights': 'uniform'}"
 6,no_bdi,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (16,)}"
+6,no_bdi,Gaussian process,{}
 6,no_gpr,Linear regression,{}
 6,no_gpr,Ridge,{'model__alpha': 300}
 6,no_gpr,k-NN,"{'model__n_neighbors': 40, 'model__weights': 'uniform'}"
 6,no_gpr,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (8,)}"
+6,no_gpr,Gaussian process,{}
 6,no_brent,Linear regression,{}
 6,no_brent,Ridge,{'model__alpha': 3000}
 6,no_brent,k-NN,"{'model__n_neighbors': 40, 'model__weights': 'uniform'}"
 6,no_brent,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (16, 8)}"
+6,no_brent,Gaussian process,{}
 6,infl_only,Linear regression,{}
 6,infl_only,Ridge,{'model__alpha': 3000}
 6,infl_only,k-NN,"{'model__n_neighbors': 50, 'model__weights': 'uniform'}"
 6,infl_only,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (16, 8)}"
+6,infl_only,Gaussian process,{}
 12,full,Linear regression,{}
 12,full,Ridge,{'model__alpha': 3000}
 12,full,k-NN,"{'model__n_neighbors': 50, 'model__weights': 'uniform'}"
 12,full,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (16,)}"
+12,full,Gaussian process,{}
 12,no_bdi,Linear regression,{}
 12,no_bdi,Ridge,{'model__alpha': 3000}
 12,no_bdi,k-NN,"{'model__n_neighbors': 50, 'model__weights': 'uniform'}"
 12,no_bdi,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (16,)}"
+12,no_bdi,Gaussian process,{}
 12,no_gpr,Linear regression,{}
 12,no_gpr,Ridge,{'model__alpha': 3000}
 12,no_gpr,k-NN,"{'model__n_neighbors': 50, 'model__weights': 'uniform'}"
 12,no_gpr,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (8,)}"
+12,no_gpr,Gaussian process,{}
 12,no_brent,Linear regression,{}
 12,no_brent,Ridge,{'model__alpha': 3000}
 12,no_brent,k-NN,"{'model__n_neighbors': 50, 'model__weights': 'uniform'}"
 12,no_brent,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (16,)}"
+12,no_brent,Gaussian process,{}
 12,infl_only,Linear regression,{}
 12,infl_only,Ridge,{'model__alpha': 3000}
 12,infl_only,k-NN,"{'model__n_neighbors': 50, 'model__weights': 'uniform'}"
 12,infl_only,MLP,"{'model__alpha': 10.0, 'model__hidden_layer_sizes': (16, 8)}"
+12,infl_only,Gaussian process,{}
