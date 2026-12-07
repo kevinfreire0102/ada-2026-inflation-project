@@ -1,0 +1,3 @@
+regime,brent_ret_3m,bdi_ret_3m,gpr_chg_3m,infl,months_train,months_test
+0,-10.82,-28.79,6.69,-0.12,10,7
+1,1.08,1.84,-0.32,0.24,146,87
