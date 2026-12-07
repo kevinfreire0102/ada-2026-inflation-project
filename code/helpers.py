@@ -1,8 +1,13 @@
-"""Shared paths and settings used by all notebooks.
+"""Shared paths, settings and functions used by several notebooks.
 
 Code drafted with Claude (Anthropic) and reviewed by the author.
 """
 from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.base import clone
+from sklearn.model_selection import GridSearchCV, TimeSeriesSplit
 
 
 def project_root() -> Path:
@@ -22,3 +27,72 @@ START = "2005-01-01"
 END = "2026-10-31"
 
 RANDOM_STATE = 42
+
+PREDICTORS = ["infl", "brent_ret", "bdi_ret", "gpr_chg"]
+
+
+# ---------------------------------------------------------------------------
+# Features and targets
+# ---------------------------------------------------------------------------
+def build_features(data, n_lags=3, windows=(6, 12)):
+    """For each predictor: values at t, t-1, ..., t-(n_lags-1) and trailing
+    means over the last 6 and 12 months. Everything uses information up to t."""
+    feats = {}
+    for v in PREDICTORS:
+        for k in range(n_lags):
+            feats[f"{v}_lag{k}"] = data[v].shift(k)
+        for w in windows:
+            feats[f"{v}_ma{w}"] = data[v].rolling(w).mean()
+    return pd.DataFrame(feats, index=data.index)
+
+
+def build_target(infl, h):
+    """Average monthly inflation over months t+1 ... t+h (in % per month)."""
+    return infl.rolling(h).mean().shift(-h).rename(f"target_h{h}")
+
+
+def naive_forecast(infl, h):
+    """Benchmark: average inflation over the next h months equals the average
+    over the last h months (random walk on the h-month average)."""
+    return infl.rolling(h).mean()
+
+
+def feature_columns(columns, exclude=()):
+    """Feature names, optionally dropping every feature of some predictors."""
+    return [c for c in columns if not any(c.startswith(e + "_") for e in exclude)]
+
+
+# ---------------------------------------------------------------------------
+# Tuning and walk-forward evaluation
+# ---------------------------------------------------------------------------
+def tune(pipe, grid, X, y, h, n_splits=5):
+    """Grid search with time-ordered folds: each of the last n_splits years of
+    the training window is used once as a validation year, the model being fit
+    on all earlier months. gap = h - 1 so that no training target overlaps a
+    validation target (targets span h months)."""
+    if not grid:
+        return clone(pipe).fit(X, y), {}
+    cv = TimeSeriesSplit(n_splits=n_splits, test_size=12, gap=h - 1)
+    gs = GridSearchCV(pipe, grid, cv=cv, scoring="neg_root_mean_squared_error", n_jobs=-1)
+    gs.fit(X, y)
+    return gs.best_estimator_, gs.best_params_
+
+
+def walk_forward(pipe, X, y, h, test_start):
+    """Expanding window, refitted once a year. For a forecast made in year Y,
+    the model is trained on every month t whose target (t+1 ... t+h) was fully
+    observed by December of year Y-1."""
+    preds = pd.Series(np.nan, index=y.index, dtype=float)
+    test_idx = y.index[y.index >= test_start]
+    for year in sorted(set(test_idx.year)):
+        origin = pd.Timestamp(f"{year - 1}-12-01")
+        train = y.index <= origin - pd.DateOffset(months=h)
+        test = test_idx[test_idx.year == year]
+        model = clone(pipe).fit(X.loc[train], y.loc[train])
+        preds.loc[test] = model.predict(X.loc[test])
+    return preds.loc[test_idx]
+
+
+def metrics(y_true, y_pred):
+    err = y_true - y_pred
+    return {"MAE": err.abs().mean(), "RMSE": np.sqrt((err ** 2).mean())}

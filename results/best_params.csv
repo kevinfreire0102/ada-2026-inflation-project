@@ -1,0 +1,61 @@
+horizon,features,model,params
+1,full,Linear regression,{}
+1,full,k-NN,"{'model__n_neighbors': 20, 'model__weights': 'distance'}"
+1,full,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (8,)}"
+1,no_bdi,Linear regression,{}
+1,no_bdi,k-NN,"{'model__n_neighbors': 20, 'model__weights': 'distance'}"
+1,no_bdi,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16, 8)}"
+1,no_gpr,Linear regression,{}
+1,no_gpr,k-NN,"{'model__n_neighbors': 15, 'model__weights': 'distance'}"
+1,no_gpr,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (32,)}"
+1,no_brent,Linear regression,{}
+1,no_brent,k-NN,"{'model__n_neighbors': 25, 'model__weights': 'distance'}"
+1,no_brent,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (8,)}"
+1,infl_only,Linear regression,{}
+1,infl_only,k-NN,"{'model__n_neighbors': 15, 'model__weights': 'distance'}"
+1,infl_only,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16, 8)}"
+3,full,Linear regression,{}
+3,full,k-NN,"{'model__n_neighbors': 25, 'model__weights': 'distance'}"
+3,full,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16, 8)}"
+3,no_bdi,Linear regression,{}
+3,no_bdi,k-NN,"{'model__n_neighbors': 20, 'model__weights': 'uniform'}"
+3,no_bdi,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16, 8)}"
+3,no_gpr,Linear regression,{}
+3,no_gpr,k-NN,"{'model__n_neighbors': 10, 'model__weights': 'uniform'}"
+3,no_gpr,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16, 8)}"
+3,no_brent,Linear regression,{}
+3,no_brent,k-NN,"{'model__n_neighbors': 25, 'model__weights': 'distance'}"
+3,no_brent,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16,)}"
+3,infl_only,Linear regression,{}
+3,infl_only,k-NN,"{'model__n_neighbors': 25, 'model__weights': 'uniform'}"
+3,infl_only,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (8,)}"
+6,full,Linear regression,{}
+6,full,k-NN,"{'model__n_neighbors': 25, 'model__weights': 'uniform'}"
+6,full,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16, 8)}"
+6,no_bdi,Linear regression,{}
+6,no_bdi,k-NN,"{'model__n_neighbors': 20, 'model__weights': 'uniform'}"
+6,no_bdi,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16, 8)}"
+6,no_gpr,Linear regression,{}
+6,no_gpr,k-NN,"{'model__n_neighbors': 25, 'model__weights': 'uniform'}"
+6,no_gpr,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16, 8)}"
+6,no_brent,Linear regression,{}
+6,no_brent,k-NN,"{'model__n_neighbors': 20, 'model__weights': 'uniform'}"
+6,no_brent,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16, 8)}"
+6,infl_only,Linear regression,{}
+6,infl_only,k-NN,"{'model__n_neighbors': 25, 'model__weights': 'uniform'}"
+6,infl_only,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16, 8)}"
+12,full,Linear regression,{}
+12,full,k-NN,"{'model__n_neighbors': 25, 'model__weights': 'uniform'}"
+12,full,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16, 8)}"
+12,no_bdi,Linear regression,{}
+12,no_bdi,k-NN,"{'model__n_neighbors': 25, 'model__weights': 'uniform'}"
+12,no_bdi,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16, 8)}"
+12,no_gpr,Linear regression,{}
+12,no_gpr,k-NN,"{'model__n_neighbors': 25, 'model__weights': 'uniform'}"
+12,no_gpr,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16, 8)}"
+12,no_brent,Linear regression,{}
+12,no_brent,k-NN,"{'model__n_neighbors': 25, 'model__weights': 'uniform'}"
+12,no_brent,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16, 8)}"
+12,infl_only,Linear regression,{}
+12,infl_only,k-NN,"{'model__n_neighbors': 25, 'model__weights': 'uniform'}"
+12,infl_only,MLP,"{'model__alpha': 1.0, 'model__hidden_layer_sizes': (16, 8)}"
