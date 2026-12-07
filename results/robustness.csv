@@ -1,0 +1,65 @@
+variant,horizon,model,RMSE_vs_naive
+baseline,1,Ridge,0.948068184872457
+baseline,1,k-NN,0.9397410061435544
+baseline,1,MLP,0.953480187398736
+baseline,1,Gaussian process,0.9830762375128459
+baseline,3,Ridge,1.0604816239722668
+baseline,3,k-NN,0.9815933069842602
+baseline,3,MLP,1.1598870318388215
+baseline,3,Gaussian process,1.256170970993607
+baseline,6,Ridge,1.3693216620413473
+baseline,6,k-NN,1.3363332658923095
+baseline,6,MLP,1.4238857501794302
+baseline,6,Gaussian process,1.4735043792524463
+baseline,12,Ridge,1.0631127951348827
+baseline,12,k-NN,1.0658452311629973
+baseline,12,MLP,1.061674020567497
+baseline,12,Gaussian process,1.0697637389373407
+brent_monthly_mean,1,Ridge,0.9823608600328443
+brent_monthly_mean,1,k-NN,0.9662159802354188
+brent_monthly_mean,1,MLP,1.0182218726176822
+brent_monthly_mean,1,Gaussian process,1.037703338058431
+brent_monthly_mean,3,Ridge,1.0801027421161047
+brent_monthly_mean,3,k-NN,0.9946720312034989
+brent_monthly_mean,3,MLP,1.1812472863617378
+brent_monthly_mean,3,Gaussian process,1.2384811922830123
+brent_monthly_mean,6,Ridge,1.3423730180474671
+brent_monthly_mean,6,k-NN,1.3387122039309283
+brent_monthly_mean,6,MLP,1.3229011625276592
+brent_monthly_mean,6,Gaussian process,1.464604773914505
+brent_monthly_mean,12,Ridge,1.0641500521980027
+brent_monthly_mean,12,k-NN,1.0683075270958018
+brent_monthly_mean,12,MLP,1.0608319491005513
+brent_monthly_mean,12,Gaussian process,1.0722089680050217
+gpr_level,1,Ridge,1.0096670845867954
+gpr_level,1,k-NN,1.010712430643399
+gpr_level,1,MLP,1.0315161582525143
+gpr_level,1,Gaussian process,1.0542137149236088
+gpr_level,3,Ridge,1.1154571921635037
+gpr_level,3,k-NN,1.0078299657511982
+gpr_level,3,MLP,1.2215122406333099
+gpr_level,3,Gaussian process,1.2063445494652303
+gpr_level,6,Ridge,1.356580032768068
+gpr_level,6,k-NN,1.351220871552015
+gpr_level,6,MLP,1.3408870021718062
+gpr_level,6,Gaussian process,1.5986443146368565
+gpr_level,12,Ridge,1.081063218585378
+gpr_level,12,k-NN,1.0763575315638352
+gpr_level,12,MLP,1.0606436507729646
+gpr_level,12,Gaussian process,1.1164847316550608
+rolling_10y,1,Ridge,0.9238239481618954
+rolling_10y,1,k-NN,1.0085367255115727
+rolling_10y,1,MLP,0.9286344457073368
+rolling_10y,1,Gaussian process,1.0477886324494825
+rolling_10y,3,Ridge,1.0169026369023475
+rolling_10y,3,k-NN,1.023673060232552
+rolling_10y,3,MLP,1.0036207151987007
+rolling_10y,3,Gaussian process,1.0427079423396899
+rolling_10y,6,Ridge,1.3279011429194565
+rolling_10y,6,k-NN,1.3679478950907262
+rolling_10y,6,MLP,1.3026521543696226
+rolling_10y,6,Gaussian process,1.349768617973163
+rolling_10y,12,Ridge,1.0589936458992182
+rolling_10y,12,k-NN,1.085587183208116
+rolling_10y,12,MLP,1.0674612475374012
+rolling_10y,12,Gaussian process,1.0938486203545614
