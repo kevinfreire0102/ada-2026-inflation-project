@@ -28,18 +28,24 @@ Data retrieved on 7 December 2026. FRED series are committed so that results are
 
 ## How to run
 
-Run the notebooks in `code/` in this order, each with *Restart kernel → Run all*:
+**All at once** (about 10 minutes): from the repository root, run
+
+    python run_all.py
+
+It executes every notebook below in order, from a fresh kernel, and saves their outputs.
+
+**Stage by stage**: open the notebooks in `code/` in this order, each with *Restart kernel → Run all*:
 
 | Notebook | What it does | Time |
 |---|---|---|
 | `01_get_data` | Checks that the raw data are present; data inventory | < 1 min |
 | `02_clean` | Parsing, monthly alignment, CPI gap (Oct 2025) interpolation, transformations, ADF tests | < 1 min |
-| `03_model` | Tuning and walk-forward forecasts for all models, horizons and predictor sets | ~3 min |
+| `03_model` | Tuning and walk-forward forecasts for all models, horizons and predictor sets | ~5 min |
 | `04_evaluation` | Historical-mean benchmark, RMSE by sub-period, Diebold–Mariano tests | < 1 min |
 | `05_uncertainty` | Gaussian-process predictive intervals and coverage | < 1 min |
 | `06_events` | Event study of geopolitical shocks | < 1 min |
 | `07_regimes` | Gaussian mixture shock regimes | < 1 min |
-| `08_robustness` | Alternative Brent aggregation, GPR in levels, rolling window | ~3 min |
+| `08_robustness` | Alternative Brent aggregation, GPR in levels, rolling window | ~3-4 min |
 | `09_figures` | All figures of the paper | < 1 min |
 
 Total: about 10 minutes. Shared code is in `code/helpers.py`. Random seeds are fixed (`RANDOM_STATE = 42`).
