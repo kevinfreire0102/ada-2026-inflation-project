@@ -6,7 +6,7 @@ This project forecasts average US CPI inflation 1, 3, 6 and 12 months ahead from
 
 ## Requirements
 
-- Python ≥ 3.11 (developed with Python 3.14 in GitHub Codespaces; tested in the Nuvolos workspace)
+- Python ≥ 3.11. Developed with Python 3.14 (GitHub Codespaces) and tested from a fresh clone in the Nuvolos workspace (Python 3.12, about 5 minutes), as well as on macOS and Google Colab: all tables are identical except the MLP forecasts, which differ by less than 0.02 percentage points because the L-BFGS optimiser depends on library versions. No conclusion changes.
 - `pip install -r requirements.txt`
 - No GPU or other resource beyond the provided workspace.
 
