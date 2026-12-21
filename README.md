@@ -28,7 +28,7 @@ Data retrieved on 7 December 2026. FRED series are committed so that results are
 
 ## How to run
 
-**All at once** (about 10 minutes): from the repository root, run
+**All at once** (5 to 10 minutes): from the repository root, run
 
     python run_all.py
 
@@ -46,13 +46,14 @@ It executes every notebook below in order, from a fresh kernel, and saves their 
 | `06_events` | Event study of geopolitical shocks | < 1 min |
 | `07_regimes` | Gaussian mixture shock regimes | < 1 min |
 | `08_robustness` | Alternative Brent aggregation, GPR in levels, rolling window | ~3-4 min |
-| `09_figures` | All figures of the paper | < 1 min |
+| `09_figures` | All figures and LaTeX tables of the paper | < 1 min |
 
-Total: about 10 minutes. Shared code is in `code/helpers.py`. Random seeds are fixed (`RANDOM_STATE = 42`).
+Shared code is in `code/helpers.py`. Random seeds are fixed (`RANDOM_STATE = 42`).
 
 ## Outputs
 
-- `results/`: every table reported in the paper (CSV)
+- `results/`: every result reported in the paper (CSV)
+- `results/tables/`: the tables of the paper in LaTeX, included directly in the paper with `\input`
 - `figures/`: every figure in the paper (PDF and PNG)
 - `data/processed/`: intermediate data (not committed, as it contains BDI-derived series)
 
@@ -63,4 +64,4 @@ Total: about 10 minutes. Shared code is in `code/helpers.py`. Random seeds are f
 
 ## Use of AI tools
 
-Claude (Anthropic) was used to draft code and to help structure and write the paper; see the appendix of the paper for details. All modelling decisions were made by the author, and all code was run and checked by the author.
+Claude (Anthropic) was used as a programming and writing assistant: it drafted code following the author's specifications, helped to fix errors, and helped to structure and write the paper. Gemini (Google) suggested the initial topic. All research decisions were made by the author, and all code was run and checked by the author. See the appendix of the paper for details.
