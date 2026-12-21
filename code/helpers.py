@@ -1,7 +1,4 @@
-"""Shared paths, settings and functions used by several notebooks.
-
-Code drafted with Claude (Anthropic) and reviewed by the author.
-"""
+# Code written with the help of Claude (Anthropic), following the author's specifications; see the appendix of the paper.
 from pathlib import Path
 
 import numpy as np
