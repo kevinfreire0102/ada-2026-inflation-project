@@ -1,0 +1,14 @@
+\begin{tabular}{@{}l cccc c cccc@{}}
+\toprule
+ & \multicolumn{4}{c}{vs naive: $p$-value} & & \multicolumn{4}{c}{with vs without BDI} \\
+\cmidrule{2-5}\cmidrule{7-10}
+Model & $h=1$ & 3 & 6 & 12 & & $h=1$ & 3 & 6 & 12 \\
+\midrule
+Linear regression & 0.50 & 0.25 & 0.23 & 0.50 & & $-1.09$ & $-0.49$ & $-0.69$ & $-0.35$ \\
+Ridge & 0.69 & 0.81 & 0.44 & 0.79 & & $-0.17$ & 0.05 & $-0.31$ & $-0.65$ \\
+$k$-NN & 0.62 & 0.93 & 0.45 & 0.76 & & 0.89 & $-2.08^{*}$ & $-1.50$ & $-1.02$ \\
+MLP & 0.72 & 0.55 & 0.39 & 0.79 & & $-0.28$ & 0.87 & 0.81 & 1.43 \\
+Gaussian process & 0.87 & 0.37 & 0.37 & 0.75 & & $-0.72$ & 0.91 & $-0.51$ & $-1.22$ \\
+\bottomrule
+\multicolumn{10}{@{}l}{\footnotesize $^{*}$ significant at 5\,\%.}
+\end{tabular}
