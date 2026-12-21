@@ -1,4 +1,9 @@
 # Code written with the help of Claude (Anthropic), following the author's specifications; see the appendix of the paper.
+"""Run every notebook in code/ in order, from a fresh kernel, and save their outputs.
+
+Contains no analysis: each stage lives in its own notebook (Requirement 4.8).
+Usage:  python run_all.py
+"""
 import sys
 import time
 from pathlib import Path
