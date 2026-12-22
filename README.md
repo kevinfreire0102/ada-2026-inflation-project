@@ -62,6 +62,7 @@ Shared code is in `code/helpers.py`. Random seeds are fixed (`RANDOM_STATE = 42`
 - `paper.pdf`: research paper (SIAM format)
 - Presentation recording: *link to be added*
 
+
 ## Use of AI tools
 
-Claude (Anthropic) was used as a programming and writing assistant: it drafted code following the author's specifications, helped to fix errors, and helped to structure and write the paper. Gemini (Google) suggested the initial topic. All research decisions were made by the author, and all code was run and checked by the author. See the appendix of the paper for details.
+The code and the paper were written with the help of Claude (Anthropic), used as a programming and writing assistant, in particular to fix errors and to structure the paper. Gemini (Google) suggested the initial topic. All research decisions were made by the author, and all code was run and checked by the author. See the appendix of the paper for details.
